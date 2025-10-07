@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Interactive Book</title>
+    <link rel="stylesheet" href="parent.css">
+</head>
+<body>
+    <header>
+        <h1>Parent Interactive Book</h1>
+        <button id="lang-switcher">English/Arabic</button>
+    </header>
+
+    <main>
+        <div class="section">
+            <label for="child-title">Child App Title:</label>
+            <input type="text" id="child-title" placeholder="Enter title for child app">
+        </div>
+
+        <div class="section">
+            <input type="file" id="txt-loader" accept=".txt" style="display: none;">
+            <button id="load-txt-btn">Load .txt File</button>
+            <button id="display-doc-btn">Display Document</button>
+        </div>
+
+        <textarea id="editor" placeholder="Loaded text will be displayed here..."></textarea>
+
+        <div class="section" id="text-edit-section">
+            <h2>TextEdit</h2>
+            <div>
+                <input type="text" id="newline-entry" placeholder="Text for newline">
+                <button id="newline-btn">Add Newline Before</button>
+            </div>
+            <div>
+                <input type="text" id="newpage-entry" placeholder="Text for new page break">
+                <button id="newpage-btn">Set Page Break After</button>
+            </div>
+            <div>
+                <input type="text" id="replace-entry" placeholder="Text to replace (comma-separated)">
+                <input type="text" id="replace-with-entry" placeholder="Replace with">
+                <button id="replace-btn">Replace</button>
+            </div>
+            <div>
+                <button id="indent-btn">Indent Text</button>
+            </div>
+        </div>
+
+        <div class="section" id="style-config-section">
+            <h2>Styling Configuration</h2>
+
+            <div class="style-group">
+                <h3>Set Paragraph Styles</h3>
+                <button id="set-paragraph-btn">Set Paragraph Styles</button>
+                <div id="paragraph-style-options" class="style-options hidden">
+                    <!-- Dynamic fields will be added here by JS -->
+                    <button id="paragraph-style-default-btn">Load Defaults</button>
+                </div>
+            </div>
+
+            <div class="style-group">
+                <h3>Set Paragraph Container</h3>
+                <button id="set-container-btn">Set Container Styles</button>
+                <div id="container-style-options" class="style-options hidden">
+                    <label for="container-shadow">Shadow:</label>
+                    <input type="text" id="container-shadow" placeholder="e.g., 5px 5px 15px rgba(0,0,0,0.3)">
+                    <label for="container-no-shadow">No Shadow:</label>
+                    <input type="checkbox" id="container-no-shadow">
+                </div>
+            </div>
+
+            <div class="style-group">
+                <h3>Set Body Background</h3>
+                <button id="set-body-btn">Set Body Styles</button>
+                <div id="body-style-options" class="style-options hidden">
+                    <label for="body-gradient-from">Gradient From:</label>
+                    <input type="color" id="body-gradient-from" value="#FFFFFF">
+                    <label for="body-gradient-to">Gradient To:</label>
+                    <input type="color" id="body-gradient-to" value="#FFFFFF">
+                </div>
+            </div>
+
+            <div class="style-group">
+                <h3>Set Button Styles</h3>
+                <button id="set-buttons-btn">Set Button Styles</button>
+                <div id="buttons-style-options" class="style-options hidden">
+                    <label for="button-gradient-from">Gradient From:</label>
+                    <input type="color" id="button-gradient-from" value="#87CEEB">
+                    <label for="button-gradient-to">Gradient To:</label>
+                    <input type="color" id="button-gradient-to" value="#FFFFFF">
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="media-config-section">
+            <h2>Media & App Embedding</h2>
+
+            <!-- Image Section -->
+            <div class="media-group">
+                <h3>Set Image</h3>
+                <input type="file" id="image-loader" accept="image/*" multiple style="display: none;">
+                <button id="load-image-btn">Load Image(s)</button>
+                <div id="image-preview-grid" class="grid-container"></div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="media-group">
+                <h3>Set Video</h3>
+                <input type="file" id="video-loader" accept="video/*" multiple style="display: none;">
+                <button id="load-video-btn">Load Video(s)</button>
+                <div id="video-preview-grid" class="grid-container"></div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="media-group">
+                <h3>Set Table</h3>
+                <!-- Table creation/loading can be complex. Starting with a placeholder -->
+                <p>Table functionality will be implemented here.</p>
+            </div>
+
+            <!-- App Section -->
+            <div class="media-group">
+                <h3>Set Apps</h3>
+                <input type="text" id="app-url" placeholder="App URL">
+                <input type="text" id="app-name" placeholder="App Name">
+                <input type="number" id="app-page-num" placeholder="Page Number">
+                <select id="app-position">
+                    <option value="center">Center</option>
+                    <option value="top">Top</option>
+                    <option value="bottom">Bottom</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                </select>
+                <button id="add-app-btn">Add App</button>
+                <div id="app-grid" class="grid-container"></div>
+            </div>
+        </div>
+
+        <div class="section" id="structure-config-section">
+            <h2>Child Structure Configuration</h2>
+
+            <!-- Header Section -->
+            <div class="structure-group">
+                <h3>Set Child Header</h3>
+                <label for="header-grad-from">Gradient From:</label>
+                <input type="color" id="header-grad-from" value="#4682B4">
+                <label for="header-grad-to">Gradient To:</label>
+                <input type="color" id="header-grad-to" value="#FFFFFF">
+                <label for="header-text-color">Text Color:</label>
+                <input type="color" id="header-text-color" value="#00008B">
+                <label for="header-height">Height (px):</label>
+                <input type="number" id="header-height" value="100">
+                <label for="header-width">Width (%):</label>
+                <input type="number" id="header-width" value="100">
+            </div>
+
+            <!-- Footer Section -->
+            <div class="structure-group">
+                <h3>Set Child Footer</h3>
+                <label for="footer-grad-from">Gradient From:</label>
+                <input type="color" id="footer-grad-from" value="#ADD8E6">
+                <label for="footer-grad-to">Gradient To:</label>
+                <input type="color" id="footer-grad-to" value="#FFFFFF">
+                <label for="footer-text-color">Text Color:</label>
+                <input type="color" id="footer-text-color" value="#00008B">
+                <label for="footer-height">Height (px):</label>
+                <input type="number" id="footer-height" value="100">
+                <label for="footer-width">Width (%):</label>
+                <input type="number" id="footer-width" value="100">
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Fundamental Child Logics</h2>
+            <button id="set-logics-btn">Set Fundamental Child Logics</button>
+        </div>
+
+        <div class="section">
+            <button id="generate-child-btn" style="background-color: #4CAF50; color: white; padding: 15px 30px; font-size: 18px;">Generate Child Book</button>
+        </div>
+    </main>
+
+    <script src="parent.js"></script>
+</body>
+</html>

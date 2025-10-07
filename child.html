@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Verified Book</title>
+    <link rel="stylesheet" href="child.css">
+</head>
+<body>
+    <header id="child-header">
+        <h1>My Verified Book</h1>
+        <p>Interactive Book Technology By AIT2004</p>
+        <div id="search-container">
+            <input type="text" id="search-input" placeholder="Search book...">
+            <button id="search-btn">Search</button>
+        </div>
+    </header>
+    <main id="book">
+        <div id="pages-container">
+            <div class="page" id="page-1">
+                <div class="page-content">
+                    This is the first paragraph. It will be on page 1.<br><br>Here is some text that I want to mark as a new page.
+                    <div class="media-container"></div>
+                </div>
+            </div>
+            <div class="page" id="page-2">
+                <div class="page-content">
+                    <br><br>This will be the second paragraph, appearing on page 2. I will add a newline before a <br>specific word. Here is that specific word.<br><br>Another page break.
+                    <div class="media-container"></div>
+                </div>
+            </div>
+            <div class="page" id="page-3">
+                <div class="page-content">
+                    <br><br>This is the third and final page. It contains some text to search for. The magic word is "Jules".
+                    <div class="media-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div id="page-tracker-container"><div id="page-tracker"></div></div>
+    <footer id="child-footer">
+        <div class="social-icons">
+            <a href="https://youtube.com" target="_blank">YouTube</a> | <a href="https://facebook.com" target="_blank">Facebook</a> | <a href="https://instagram.com" target="_blank">Instagram</a> |
+            <a href="https://whatsapp.com" target="_blank">Whatsapp</a> | <a href="https://telegram.org" target="_blank">Telegram</a> | <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+        <p>&copy; 2024 AIT2004</p>
+        <button id="save-pdf-btn">Save as PDF</button>
+    </footer>
+    <script src="child.js"></script>
+</body>
+</html>
